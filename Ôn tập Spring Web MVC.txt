@@ -1,0 +1,123 @@
+Reviews nội dung học:
+1. Liên quan lập trình web với Java
+	- Nền tảng lập trình web với Java là JPS/Servlet
+		+ View: Các trang jsp
+		+ Controller: Servlet
+
+	- Theo MVC	
+		Model: Dữ liệu và trạng thái hệ thống
+		-> Các class model
+		-> Các dữ liệu của ứng dụng (các đối tượng bao bọc dữ liệu)
+
+		View: Các trang JSP
+		
+		Controller: Các servlet
+
+	=> Truyền dữ liệu giữa các thành phần của ứng dụng web + Điều hướng các trang web
+	+ Mang dữ liệu bằng request (HttpServletRequest):
+		request.setAttribute("name",value);
+	+ Mang dữ liệu bằng session (HttpSession):
+		session.setAttribute("name",value);
+	+ Mang dữ liệu bằng cookie (Cookie):
+		Cookie cUser = new Cookie("user",user);
+		cUser.setMaxAge(30*24*60*60);
+		
+		response.addCookie(cUser);
+
+	+ Chuyển trang (điều hướng)
+		request.getRequestDispatcher("target").forward(request,response);
+				=> target là trang jsp hoặc tên servlet
+		
+		response.sendRedirect("target");
+
+	* Làm được các ứng dụng web với JSP và Servlet theo các chức năng CRUD
+
+
+2. Lập trình web với Spring WEB MVC (framework) + Hibernate
+	2.1 Luồng chạy của ứng dụng
+		=> Cấu hình ban đầu
+			+ WebInit
+			+ WebConfig
+
+	2.2 Các thành phần của ứng dụng:
+		=> Sử dụng view là các trang jsp:
+			Cấu hình: 
+				ViewResolver
+			Sử dụng ngôn ngữ biểu thức ( ${...}) + các thẻ JSTL
+		=> Controller:
+			+ Định nghĩa bởi @Controller	
+			+ Sử dụng @RequestMapping để tạo url.
+			+ Sử dụng các annotation: @GetMapping, @PostMapping
+		=> Mang dữ liệu:
+			Sử dụng Model, HttpSession, HttpServletRequest, Cookie
+
+		=> Sử dụng view là thymeleaf:
+			+ Cấu hình:
+				SpringTemplateResource
+				SpringTemplateEngine
+				ThymeleafViewResolver 
+			+ View là các trang html + không gian tên của thymeleaf
+		
+	
+	2.3 Điều hướng trang
+		Các method có return hoặc là về các trang view hoặc là redirect sang hàm của controller
+	
+	2.4 Sử dụng hibernate
+		+ Cấu hình
+			DataSource
+			SessionFactory
+
+		+ Gọi hàm hoặc sử dụng các câu lệnh HQL (Hibernate Query Language)
+
+		
+	* Tạo được các ứng dụng web sử dụng Spring WEB MVC + Hibernate, xử lý
+	theo các chức năng CRUD của ứng dụng.
+
+3. Lập trình web với Spring Boot + JPA
+	+ Cấu hình kết nối database và các thông số jpa trong application.properties
+
+	* Tạo ứng dụng web sử dụng Spring Boot JPA và thực hiện các chức năng
+	CRUD của ứng dụng.
+
+
+
+PROJECT: Có thể có 2 loại đề tài:
+	1. Ứng dụng TMĐT
+		Fontend:
+			Load sản phẩm (trang home) - phân trang
+			Xem chi tiết sản phẩm (detail)
+			Thêm sản phẩm vào giỏ hàng
+			Cập nhật sản phẩm trong giỏ hàng
+			Đặt hàng
+			Đăng ký tài khoản khách hàng (có thể upload avatar)
+			Đăng nhập/ Đăng xuất
+
+		Backend:
+			CRUD:
+				+ Category
+				+ Product
+			Quản lý đơn hàng:
+				- DS đơn hàng
+				- Cập nhật trạng thái (trạng thái sau không đổi về trạng thái trước đó)
+			Quản lý tài khoản khách hàng:
+				- DS tài khoản
+				- Active/ Unactive
+
+	2. Ứng dụng web (xem phim)
+		Fontend:
+			Ds phim	
+			Chi tiết bộ phim
+			Xem phim
+			Đăng ký/ Đăng nhập/ Đăng xuất
+			Chả phí (nâng cấp tài khoản)
+
+		Backend:
+			CRUD
+
+	=> Cắt ghép giao diện
+	=> Dasboard admin sẽ hiển thị các thông số thống kê của ứng dụng
+
+
+
+
+
